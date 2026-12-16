@@ -114,6 +114,14 @@ em{font-style:italic}
 .menu-toggle[aria-expanded="true"] span:first-child{transform:rotate(45deg)}
 .menu-toggle[aria-expanded="true"] span:last-child{transform:rotate(-45deg)}
 
+/* keep the header light-on-dark while the mobile menu is open */
+body.menu-open .site-header{
+  background:transparent;box-shadow:none;--fg:#fff;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+body.menu-open .brand-symbol.is-white{display:block}
+body.menu-open .brand-symbol.is-dark{display:none}
+
 /* mobile menu */
 .mobile-menu{
   position:fixed;inset:0;z-index:90;

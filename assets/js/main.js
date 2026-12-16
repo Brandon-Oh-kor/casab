@@ -21,6 +21,7 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
       document.body.style.overflow = open ? 'hidden' : '';
+      document.body.classList.toggle('menu-open', open);
       if (open) {
         menu.hidden = false;
         requestAnimationFrame(function () { menu.classList.add('is-open'); });
