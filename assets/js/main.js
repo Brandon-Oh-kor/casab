@@ -59,7 +59,8 @@
     });
     dots.forEach(function (dot, n) {
       dot.classList.toggle('is-active', n === current);
-      dot.setAttribute('aria-selected', n === current ? 'true' : 'false');
+      if (n === current) dot.setAttribute('aria-current', 'true');
+      else dot.removeAttribute('aria-current');
     });
     if (indexEl) indexEl.textContent = String(current + 1).padStart(2, '0');
   }
