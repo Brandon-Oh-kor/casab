@@ -2,7 +2,7 @@
 
 Studio. 까사비(CASA B)의 공식 사이트입니다. 주거 인테리어 스튜디오의 소개, 완공 프로젝트, 상담 문의를 담은 **단일 페이지 정적 사이트**로, GitHub Pages에서 바로 호스팅됩니다.
 
-- 라이브: https://brandon-oh-kor.github.io/casab/
+- 라이브(배포 후): https://brandon-oh-kor.github.io/casab/ — 저장소 생성 후 첫 push와 함께 공개됩니다.
 - 저장소: https://github.com/Brandon-Oh-kor/casab
 
 ## 구성
