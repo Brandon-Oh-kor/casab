@@ -122,25 +122,30 @@
     if (!item) return;
     lbImage.src = item.full;
     lbImage.alt = item.alt;
-    lbCaption.textContent = item.alt;
+    lbCaption.textContent = item.caption || item.alt;
     lbCount.textContent = String(lbIndex + 1).padStart(2, '0') + ' / ' + String(gallery.length).padStart(2, '0');
   }
 
-  function openLightbox(project, index, trigger) {
-    var buttons = Array.prototype.slice.call(
-      project.querySelectorAll('.pm[data-full]')
-    );
-    gallery = buttons.map(function (btn) {
-      var img = btn.querySelector('img');
-      return { full: btn.getAttribute('data-full'), alt: img ? img.alt : '' };
-    });
-    lbIndex = index || 0;
+  function openGallery(items, index, trigger) {
+    if (!items || !items.length) return;
+    gallery = items;
+    lbIndex = Math.min(Math.max(index || 0, 0), gallery.length - 1);
     lastTrigger = trigger || null;
     lightbox.hidden = false;
     document.body.style.overflow = 'hidden';
     renderLightbox();
     requestAnimationFrame(function () { lightbox.classList.add('is-open'); });
     lbClose.focus();
+  }
+
+  function openLightbox(project, index, trigger) {
+    var buttons = Array.prototype.slice.call(
+      project.querySelectorAll('.pm[data-full]')
+    );
+    openGallery(buttons.map(function (btn) {
+      var img = btn.querySelector('img');
+      return { full: btn.getAttribute('data-full'), alt: img ? img.alt : '' };
+    }), index, trigger);
   }
 
   function closeLightbox() {
@@ -166,6 +171,47 @@
       });
     });
   });
+
+  /* ── site archive: card galleries ────────────────────────────────────── */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+  cards.forEach(function (card) {
+    var hit = card.querySelector('.card-hit');
+    if (!hit) return;
+    var photos = [];
+    try {
+      photos = (JSON.parse(hit.getAttribute('data-photos') || '[]') || []).map(function (p) {
+        return { full: p.src, alt: p.alt || '', caption: p.caption || '' };
+      });
+    } catch (err) { photos = []; }
+    hit.addEventListener('click', function () {
+      openGallery(photos, 0, hit);
+    });
+  });
+
+  /* ── site archive: year filter ───────────────────────────────────────── */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter'));
+  var statusEl = document.getElementById('archiveStatus');
+  if (filterBtns.length && cards.length) {
+    filterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-filter');
+        var shown = 0;
+        filterBtns.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        cards.forEach(function (card) {
+          var ok = key === 'all' || card.getAttribute('data-year') === key;
+          card.classList.toggle('is-hidden', !ok);
+          if (ok) shown += 1;
+        });
+        if (statusEl) {
+          statusEl.textContent = (key === 'all' ? '전체 ' : key + '년 ') + shown + '개 현장';
+        }
+      });
+    });
+  }
 
   if (lightbox) {
     lbClose.addEventListener('click', closeLightbox);
