@@ -172,9 +172,9 @@
     });
   });
 
-  /* ── site archive: card galleries ────────────────────────────────────── */
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
-  cards.forEach(function (card) {
+  /* ── site archive / 3D renders: card galleries ───────────────────────── */
+  var galleryCards = Array.prototype.slice.call(document.querySelectorAll('.project-card, .render-card'));
+  galleryCards.forEach(function (card) {
     var hit = card.querySelector('.card-hit');
     if (!hit) return;
     var photos = [];
@@ -189,6 +189,7 @@
   });
 
   /* ── site archive: year filter ───────────────────────────────────────── */
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('.filter'));
   var statusEl = document.getElementById('archiveStatus');
   if (filterBtns.length && cards.length) {
@@ -273,10 +274,10 @@
       ].join('\n');
 
       if (note) {
-        note.textContent = '메일 앱을 여는 중입니다. 열리지 않으면 obj8068@naver.com 으로 보내주세요.';
+        note.textContent = '메일 앱을 여는 중입니다. 열리지 않으면 obj8068@gmail.com 으로 보내주세요.';
         note.style.color = '';
       }
-      window.location.href = 'mailto:obj8068@naver.com'
+      window.location.href = 'mailto:obj8068@gmail.com'
         + '?subject=' + encodeURIComponent(subject)
         + '&body=' + encodeURIComponent(body);
     });
