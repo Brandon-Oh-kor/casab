@@ -29,9 +29,9 @@
     /* 이촌 25평 모던 올수리 */
     ichon: { house: 'apt', area: 25, grade: 'standard', demo: 'full', door: 'basic', elec: 'basic', floor: 'basic', kitchen: 'basic', bath: 1, window: false, balcony: 0, ac: 0, middleDoor: false },
     /* 잠실 32평 스탠다드 전체 */
-    jamsil: { house: 'apt', area: 32, grade: 'standard', demo: 'full', door: 'basic', elec: 'basic', floor: 'basic', kitchen: 'basic', bath: 2, window: false, balcony: 2, ac: 0, middleDoor: false },
+    jamsil: { house: 'apt', area: 32, grade: 'standard', demo: 'full', door: 'basic', elec: 'basic', floor: 'basic', kitchen: 'basic', bath: 2, window: false, balcony: 2, ac: 4, middleDoor: false },
     /* 본동 42평 프리미엄·구조변경 */
-    bondong: { house: 'apt', area: 42, grade: 'premium', demo: 'full', door: 'premium', elec: 'premium', floor: 'premium', kitchen: 'island', bath: 2, window: false, balcony: 0, ac: 4, middleDoor: true }
+    bondong: { house: 'apt', area: 42, grade: 'premium', demo: 'full', door: 'premium', elec: 'premium', floor: 'premium', kitchen: 'island', bath: 2, window: false, balcony: 0, ac: 5, middleDoor: true }
   };
 
   /* ── helpers ──────────────────────────────────────────────────────────── */
