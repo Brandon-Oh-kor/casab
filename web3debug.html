@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>w3f diag</title>
+<style>pre{white-space:pre-wrap;word-break:break-all;font:14px/1.5 monospace}</style></head>
+<body><pre id="out">running…</pre>
+<script>
+(async () => {
+  var out = document.getElementById('out');
+  function log(m) { out.textContent += '\n' + m; }
+  var KEY = '14045741-c445-4dbd-a08b-7fe3697327fb';
+
+  // 1) JSON fetch, like estimate.js, no abort — observe status/timing/body
+  var t0 = performance.now();
+  try {
+    var res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: KEY,
+        subject: '[CASA B] 견적 신청 - 진단(JSON) 테스트',
+        from_name: '진단 JSON',
+        '성함': '진단 JSON',
+        '연락처': '010-0000-0000',
+        message: '진단 페이지에서 보낸 JSON 테스트입니다.'
+      })
+    });
+    var text = await res.text();
+    log('[JSON] ms=' + Math.round(performance.now() - t0) + ' status=' + res.status + ' ok=' + res.ok + ' type=' + res.type);
+    log('[JSON] headers=' + JSON.stringify(Object.fromEntries(res.headers.entries())));
+    log('[JSON] body=' + text.slice(0, 1200));
+  } catch (e) {
+    log('[JSON] ms=' + Math.round(performance.now() - t0) + ' ERROR ' + e.name + ': ' + e.message);
+  }
+
+  // 2) FormData fetch (no preflight), like web3forms HTML examples
+  var t1 = performance.now();
+  try {
+    var fd = new FormData();
+    fd.append('access_key', KEY);
+    fd.append('subject', '[CASA B] 견적 신청 - 진단(FormData) 테스트');
+    fd.append('from_name', '진단 FormData');
+    fd.append('성함', '진단 FormData');
+    fd.append('연락처', '010-0000-0000');
+    fd.append('message', '진단 페이지에서 보낸 FormData 테스트입니다.');
+    var res2 = await fetch('https://api.web3forms.com/submit', { method: 'POST', body: fd });
+    var text2 = await res2.text();
+    log('[FormData] ms=' + Math.round(performance.now() - t1) + ' status=' + res2.status + ' ok=' + res2.ok + ' type=' + res2.type);
+    log('[FormData] headers=' + JSON.stringify(Object.fromEntries(res2.headers.entries())));
+    log('[FormData] body=' + text2.slice(0, 1200));
+  } catch (e) {
+    log('[FormData] ms=' + Math.round(performance.now() - t1) + ' ERROR ' + e.name + ': ' + e.message);
+  }
+  log('DONE');
+})();
+</script></body></html>
