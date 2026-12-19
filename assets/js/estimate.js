@@ -359,6 +359,7 @@
   }
 
   /* ── 3-step quote form ────────────────────────────────────────────────── */
+  var WEB3FORMS_ACCESS_KEY = '14045741-c445-4dbd-a08b-7fe3697327fb'; /* Web3Forms public access key (client-side safe) */
   var quoteForm = document.getElementById('quoteForm');
   if (quoteForm) {
     var panels = Array.prototype.slice.call(document.querySelectorAll('.quote .qstep'));
@@ -534,7 +535,7 @@
       };
     }
     function buildContent(d) {
-      var subject = '[까사비 견적신청] ' + d.name + ' · ' + d.region + (d.area ? ' ' + d.area + '평' : '');
+      var subject = '[CASA B] 견적 신청 - ' + d.name + ' · ' + d.region + (d.area ? ' ' + d.area + '평' : '');
       var body = [
         '— 까사비(CASA B) 견적 신청 —',
         '',
@@ -559,21 +560,23 @@
         '— 까사비(CASA B) 웹사이트 견적 신청 폼에서 보냄'
       ].join('\n');
       var payload = {
-        _subject: subject,
-        _template: 'table',
-        _captcha: 'false',
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: subject,
+        from_name: d.name,
+        '공사_종류': d.type,
+        '건물_유형': d.building,
+        '현장_지역': d.region,
+        '평형': d.area ? d.area + '평' : '미기재',
+        '희망_시기': d.schedule,
+        '현재_상태': d.state,
         '성함': d.name,
         '연락처': d.contact,
-        '공사 종류': d.type,
-        '건물 유형': d.building,
-        '현장 지역/단지명': d.region,
-        '평형': d.area ? d.area + '평' : '미기재',
-        '희망 착공·입주 시기': d.schedule,
-        '현재 상태': d.state,
         '요청사항': d.message || '-',
-        '계산기 내역': d.quote || '첨부 없음',
+        '계산기_첨부내역': d.quote || '첨부 없음',
         message: body
       };
+      /* 연락처가 이메일이면 Web3Forms 알림 메일의 회신 주소(replyto)로 지정 */
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.contact)) payload.replyto = d.contact;
       return { subject: subject, body: body, payload: payload };
     }
     function mailtoHref(subject, body) {
@@ -639,7 +642,7 @@
       }, 12000);
       try {
         if (typeof AbortController !== 'undefined') controller = new AbortController();
-        fetch('https://formsubmit.co/ajax/obj8068@gmail.com', {
+        fetch('https://api.web3forms.com/submit', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify(content.payload),
@@ -651,7 +654,7 @@
         }).then(function (r) {
           window.clearTimeout(timer);
           setSending(false);
-          var ok = r.ok && r.json && (r.json.success === true || r.json.success === 'true');
+          var ok = r.ok && r.json && r.json.success === true;
           if (ok) showSuccess();
           else showFallback(content, failMsg);
         }).catch(function () {
