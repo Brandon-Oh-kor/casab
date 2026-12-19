@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&amp;family=Noto+Sans+KR:wght@300;400;500&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261217b">
+<link rel="stylesheet" href="assets/css/style.css?v=20261220a">
 </head>
 <body>
 <a class="skip-link" href="#main">본문으로 건너뛰기</a>
@@ -39,6 +39,7 @@
       <a href="#about">About us</a>
       <a href="#project">Project</a>
       <a href="#process">Process</a>
+      <a href="#calculator">Estimate</a>
       <a href="#contact">Contact</a>
       <a href="#qna">Q&amp;A</a>
     </nav>
@@ -54,8 +55,9 @@
     <a href="#about"><span>01</span>About us</a>
     <a href="#project"><span>02</span>Project</a>
     <a href="#process"><span>03</span>Process</a>
-    <a href="#contact"><span>04</span>Contact</a>
-    <a href="#qna"><span>05</span>Q&amp;A</a>
+    <a href="#calculator"><span>04</span>Estimate</a>
+    <a href="#contact"><span>05</span>Contact</a>
+    <a href="#qna"><span>06</span>Q&amp;A</a>
   </nav>
   <div class="mobile-menu-foot">
     <a href="https://www.instagram.com/casab.kr/" target="_blank" rel="noopener">@casab.kr</a>
@@ -445,62 +447,364 @@
     </div>
   </section>
 
+  <!-- ── ESTIMATE (calculator) ──────────────────────────── -->
+  <section class="estimate" id="calculator">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow reveal"><span>05</span>Estimate</p>
+        <div class="sec-head-row">
+          <h2 class="h2 reveal">공사비 계산기</h2>
+          <p class="sec-lead reveal">실제 시공 현장을 기준으로 예상 공사비를 가늠해 보세요.<br>조건을 바꾸면 예상 범위와 공정별 내역이 바로 갱신됩니다.</p>
+        </div>
+      </header>
+
+      <div class="presets reveal">
+        <p class="presets-title">실제 시공 예시로 채워보기</p>
+        <div class="preset-grid" role="group" aria-label="실제 시공 예시 프리셋">
+          <button class="preset" type="button" data-preset="ichon" aria-pressed="false">
+            <span class="preset-tag">Preset 01</span>
+            <span class="preset-name">이촌 25평 모던 올수리</span>
+            <span class="preset-meta">25평 · 스탠다드 · 욕실 1 · 일반 주방</span>
+          </button>
+          <button class="preset" type="button" data-preset="jamsil" aria-pressed="false">
+            <span class="preset-tag">Preset 02</span>
+            <span class="preset-name">잠실 32평 스탠다드 전체</span>
+            <span class="preset-meta">32평 · 스탠다드 · 욕실 2 · 발코니 확장</span>
+          </button>
+          <button class="preset" type="button" data-preset="bondong" aria-pressed="false">
+            <span class="preset-tag">Preset 03</span>
+            <span class="preset-name">본동 42평 프리미엄·구조변경</span>
+            <span class="preset-meta">42평 · 프리미엄 · 대면형 아일랜드 · 욕실 2 · 시스템 에어컨</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="calc-grid reveal">
+        <div class="calc-controls">
+          <div class="calc-block" role="group" aria-labelledby="calcBasicTitle">
+            <h3 class="calc-legend" id="calcBasicTitle"><span>01</span>기본 조건</h3>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblHouse">주거 형태</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblHouse">
+                <label class="seg-item"><input type="radio" name="c_house" value="apt" checked><span>아파트</span></label>
+                <label class="seg-item"><input type="radio" name="c_house" value="villa"><span>빌라 · 단독</span></label>
+              </div>
+            </div>
+
+            <div class="calc-row calc-row-area">
+              <span class="calc-row-head" id="lblArea">분양평수</span>
+              <div class="area-box">
+                <div class="area-controls">
+                  <button class="step-btn" type="button" data-area-step="-1" aria-label="분양평수 1평 줄이기">−</button>
+                  <label class="area-value">
+                    <span class="sr-only">분양평수</span>
+                    <input type="number" id="calcArea" name="c_area" min="15" max="70" step="1" value="32" inputmode="numeric" autocomplete="off">
+                    <span>평</span>
+                  </label>
+                  <button class="step-btn" type="button" data-area-step="1" aria-label="분양평수 1평 늘리기">+</button>
+                </div>
+                <input class="area-range" type="range" id="calcAreaRange" min="15" max="70" step="1" value="32" aria-label="분양평수 슬라이더 (15평에서 70평)">
+                <div class="area-scale" aria-hidden="true"><span>15평</span><span>70평</span></div>
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblGrade">마감 등급</span>
+              <div class="grade-grid" role="radiogroup" aria-labelledby="lblGrade">
+                <label class="grade"><input type="radio" name="c_grade" value="basic"><span class="grade-card"><span class="grade-name">베이직</span><span class="grade-rate">평당 140만</span><span class="grade-desc">실용적인 자재와 기본 마감</span></span></label>
+                <label class="grade"><input type="radio" name="c_grade" value="standard" checked><span class="grade-card"><span class="grade-name">스탠다드</span><span class="grade-rate">평당 185만</span><span class="grade-desc">균형 잡힌 자재와 마감</span></span></label>
+                <label class="grade"><input type="radio" name="c_grade" value="premium"><span class="grade-card"><span class="grade-name">프리미엄</span><span class="grade-rate">평당 240만</span><span class="grade-desc">고급 자재와 디테일</span></span></label>
+              </div>
+            </div>
+            <p class="calc-hint">수도권 실제 시공 사례를 기준으로 한 평당 단가 선이며, 아래 공정 선택을 세밀하게 반영해 계산됩니다.</p>
+          </div>
+
+          <div class="calc-block" role="group" aria-labelledby="calcDetailTitle">
+            <h3 class="calc-legend" id="calcDetailTitle"><span>02</span>공정별 선택</h3>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblDemo"><span class="calc-no">①</span>철거 · 폐기물</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblDemo">
+                <label class="seg-item"><input type="radio" name="c_demo" value="full" checked><span>전체 철거</span></label>
+                <label class="seg-item"><input type="radio" name="c_demo" value="partial"><span>부분 철거</span></label>
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblDoor"><span class="calc-no">②</span>목공 · 도어</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblDoor">
+                <label class="seg-item"><input type="radio" name="c_door" value="basic" checked><span>기본 문선</span></label>
+                <label class="seg-item"><input type="radio" name="c_door" value="premium"><span>9mm · 무몰딩 · 히든도어</span></label>
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblElec"><span class="calc-no">③</span>전기 · 조명</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblElec">
+                <label class="seg-item"><input type="radio" name="c_elec" value="basic" checked><span>기본 다운라이트</span></label>
+                <label class="seg-item"><input type="radio" name="c_elec" value="premium"><span>간접 · 라인조명 · IoT</span></label>
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblFloor"><span class="calc-no">④</span>바닥 · 벽</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblFloor">
+                <label class="seg-item"><input type="radio" name="c_floor" value="basic" checked><span>강마루 + 실크도배</span></label>
+                <label class="seg-item"><input type="radio" name="c_floor" value="premium"><span>광폭마루 · 타일 + 도장</span></label>
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblKitchen"><span class="calc-no">⑤</span>주방 가구</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblKitchen">
+                <label class="seg-item"><input type="radio" name="c_kitchen" value="basic" checked><span>기본 일자 · ㄱ자</span></label>
+                <label class="seg-item"><input type="radio" name="c_kitchen" value="island"><span>대면형 아일랜드</span></label>
+              </div>
+            </div>
+
+            <div class="calc-row">
+              <span class="calc-row-head" id="lblBath"><span class="calc-no">⑥</span>욕실 개수</span>
+              <div class="seg" role="radiogroup" aria-labelledby="lblBath">
+                <label class="seg-item"><input type="radio" name="c_bath" value="0"><span>0</span></label>
+                <label class="seg-item"><input type="radio" name="c_bath" value="1" checked><span>1개</span></label>
+                <label class="seg-item"><input type="radio" name="c_bath" value="2"><span>2개</span></label>
+              </div>
+              <p class="calc-row-note" id="bathHint">개당 680만 원 · 최대 2개</p>
+            </div>
+
+            <div class="calc-extras">
+              <p class="calc-subhead"><span class="calc-no">⑦</span>추가 옵션</p>
+
+              <div class="calc-opt">
+                <span class="opt-name">창호(샷시) 전체 교체</span>
+                <span class="opt-price" data-opt="window"></span>
+                <label class="switch"><input type="checkbox" id="optWindow" name="c_window" aria-label="창호(샷시) 전체 교체"><span class="switch-ui" aria-hidden="true"></span></label>
+              </div>
+
+              <div class="calc-opt">
+                <span class="opt-name" id="optBalconyLbl">발코니 확장</span>
+                <span class="opt-price" data-opt="balcony"></span>
+                <div class="stepper" role="group" aria-labelledby="optBalconyLbl">
+                  <button class="step-btn" type="button" data-count="balcony" data-dir="-1" aria-label="발코니 확장 줄이기">−</button>
+                  <output class="step-val" id="optBalconyVal">0</output>
+                  <button class="step-btn" type="button" data-count="balcony" data-dir="1" aria-label="발코니 확장 늘리기">+</button>
+                  <span class="step-unit">개소</span>
+                </div>
+              </div>
+
+              <div class="calc-opt">
+                <span class="opt-name" id="optAcLbl">시스템 에어컨</span>
+                <span class="opt-price" data-opt="ac"></span>
+                <div class="stepper" role="group" aria-labelledby="optAcLbl">
+                  <button class="step-btn" type="button" data-count="ac" data-dir="-1" aria-label="시스템 에어컨 줄이기">−</button>
+                  <output class="step-val" id="optAcVal">0</output>
+                  <button class="step-btn" type="button" data-count="ac" data-dir="1" aria-label="시스템 에어컨 늘리기">+</button>
+                  <span class="step-unit">대</span>
+                </div>
+              </div>
+
+              <div class="calc-opt">
+                <span class="opt-name">중문 설치</span>
+                <span class="opt-price" data-opt="middleDoor"></span>
+                <label class="switch"><input type="checkbox" id="optMiddleDoor" name="c_middoor" aria-label="중문 설치"><span class="switch-ui" aria-hidden="true"></span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="calc-summary" aria-label="예상 공사비 요약">
+          <p class="sum-kicker">Estimated cost</p>
+          <p class="sum-label">예상 공사비</p>
+          <p class="sum-range" id="calcRange" aria-live="polite" aria-atomic="true">5,250만 ~ 6,500만 원</p>
+          <p class="sum-vat">±10% 범위 · VAT 별도</p>
+
+          <ul class="sum-list" id="calcBreakdown"></ul>
+
+          <div class="sum-total">
+            <span>합계 (기준)</span>
+            <strong id="calcTotal">5,864만 원</strong>
+          </div>
+
+          <div class="sum-actions">
+            <button class="btn btn-light" type="button" id="calcApply">이 내역으로 견적 신청</button>
+            <button class="btn btn-ghost" type="button" id="calcCopy" data-label="내역 복사">내역 복사</button>
+          </div>
+          <p class="sum-status" id="calcCopyStatus" role="status" aria-live="polite"></p>
+          <p class="sum-note">실측 전 가견적이며 자재·현장 상태에 따라 달라집니다.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
   <!-- ── CONTACT ────────────────────────────────────────── -->
   <section class="contact" id="contact">
-    <div class="wrap contact-grid">
-      <div class="contact-copy">
-        <p class="eyebrow reveal"><span>05</span>Contact</p>
-        <h2 class="h2 reveal">Contact</h2>
-        <p class="contact-lead reveal">
-          공간 상담은 인스타그램 DM 또는 이메일로 받습니다.<br>
-          공간의 위치와 평형, 원하는 분위기를 함께 알려주시면 상담이 빠릅니다.
-        </p>
+    <div class="wrap">
+      <header class="contact-head">
+        <p class="eyebrow reveal"><span>06</span>Contact</p>
+        <div class="sec-head-row">
+          <h2 class="h2 reveal">Contact</h2>
+          <p class="contact-lead reveal">세 단계로 공간 정보와 일정, 연락처를 남겨주시면<br>확인 후 상담 일정과 상세 견적을 안내드립니다.</p>
+        </div>
+      </header>
 
-        <ul class="contact-lines reveal">
-          <li>
-            <span>Email</span>
-            <a href="mailto:obj8068@gmail.com">obj8068@gmail.com</a>
-          </li>
-          <li>
-            <span>Instagram</span>
-            <a href="https://www.instagram.com/casab.kr/" target="_blank" rel="noopener">@casab.kr</a>
-          </li>
-        </ul>
+      <div class="contact-body">
+        <aside class="contact-aside reveal">
+          <ul class="contact-lines">
+            <li>
+              <span>Email</span>
+              <a href="mailto:obj8068@gmail.com">obj8068@gmail.com</a>
+            </li>
+            <li>
+              <span>Instagram</span>
+              <a href="https://www.instagram.com/casab.kr/" target="_blank" rel="noopener">@casab.kr</a>
+            </li>
+          </ul>
+          <p class="contact-aside-note">접수 후 영업일 기준 1~2일 이내에 연락드립니다.<br>계산기의 예상 공사비 내역을 첨부하면 더 정확한 상담이 가능합니다.</p>
+        </aside>
 
-        <form class="contact-form reveal" id="contactForm" novalidate>
-          <div class="field-row">
-            <label class="field">
-              <span>이름</span>
-              <input type="text" name="name" autocomplete="name" placeholder="성함" required>
-            </label>
-            <label class="field">
-              <span>연락처</span>
-              <input type="text" name="contact" autocomplete="email" placeholder="이메일 또는 전화번호" required>
-            </label>
+        <div class="quote reveal" id="quote">
+          <p class="sr-only" id="quoteLive" role="status" aria-live="polite"></p>
+
+          <ol class="quote-steps" aria-label="견적 신청 단계">
+            <li class="is-active">
+              <button type="button" data-goto="1" aria-current="step"><span class="qs-no">01</span><span class="qs-label">공간 정보</span></button>
+            </li>
+            <li>
+              <button type="button" data-goto="2" disabled><span class="qs-no">02</span><span class="qs-label">일정 및 현장</span></button>
+            </li>
+            <li>
+              <button type="button" data-goto="3" disabled><span class="qs-no">03</span><span class="qs-label">연락처 · 접수</span></button>
+            </li>
+          </ol>
+
+          <form class="quote-form" id="quoteForm" novalidate>
+            <div class="qstep is-active" data-step="1">
+              <fieldset class="qset">
+                <legend>공사 종류</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="q_type" value="전체 올수리" checked><span>전체 올수리</span></label>
+                  <label class="choice"><input type="radio" name="q_type" value="부분 시공"><span>부분 시공</span></label>
+                  <label class="choice"><input type="radio" name="q_type" value="상업·오피스"><span>상업 · 오피스</span></label>
+                </div>
+              </fieldset>
+
+              <fieldset class="qset">
+                <legend>건물 유형</legend>
+                <div class="choice-row">
+                  <label class="choice"><input type="radio" name="q_building" value="아파트" checked><span>아파트</span></label>
+                  <label class="choice"><input type="radio" name="q_building" value="주택·빌라"><span>주택 · 빌라</span></label>
+                </div>
+              </fieldset>
+
+              <div class="field-row">
+                <label class="field">
+                  <span>현장 지역 / 단지명 <em>*</em></span>
+                  <input type="text" name="q_region" id="qRegion" placeholder="예: 서울 강서구 등촌동 ○○아파트" autocomplete="off" required aria-describedby="qRegionErr">
+                  <span class="field-err" id="qRegionErr" hidden>현장 지역 또는 단지명을 입력해 주세요.</span>
+                </label>
+                <label class="field">
+                  <span>평형</span>
+                  <span class="input-unit">
+                    <input type="number" name="q_area" id="qArea" min="5" max="200" step="1" inputmode="numeric" placeholder="32" autocomplete="off" aria-label="평형">
+                    <i>평</i>
+                  </span>
+                </label>
+              </div>
+
+              <div class="qnav">
+                <span></span>
+                <button class="btn btn-dark" type="button" data-next="2">다음 · 일정 및 현장</button>
+              </div>
+            </div>
+
+            <div class="qstep" data-step="2" hidden>
+              <div class="field-row">
+                <label class="field">
+                  <span>희망 착공 · 입주 시기</span>
+                  <input type="text" name="q_schedule" placeholder="예: 2027년 2월 ~ 3월" autocomplete="off">
+                </label>
+                <fieldset class="qset qset-inline">
+                  <legend>현재 상태</legend>
+                  <div class="choice-row">
+                    <label class="choice"><input type="radio" name="q_state" value="공실" checked><span>공실</span></label>
+                    <label class="choice"><input type="radio" name="q_state" value="거주 중"><span>거주 중</span></label>
+                    <label class="choice"><input type="radio" name="q_state" value="매수 예정"><span>매수 예정</span></label>
+                  </div>
+                </fieldset>
+              </div>
+
+              <div class="quote-attach" id="quoteAttach" hidden>
+                <div class="quote-attach-head">
+                  <span class="quote-attach-title">계산기 견적 내역</span>
+                  <button class="quote-attach-remove" type="button" id="quoteRemove">빼기</button>
+                </div>
+                <pre class="quote-attach-body" id="quoteAttachBody"></pre>
+              </div>
+              <p class="quote-attach-empty" id="quoteAttachEmpty">계산기에서 ‘이 내역으로 견적 신청’을 누르면 예상 공사비 내역이 여기에 첨부됩니다.</p>
+
+              <div class="qnav">
+                <button class="btn btn-link" type="button" data-prev="1">이전</button>
+                <button class="btn btn-dark" type="button" data-next="3">다음 · 연락처 · 접수</button>
+              </div>
+            </div>
+
+            <div class="qstep" data-step="3" hidden>
+              <div class="field-row">
+                <label class="field">
+                  <span>성함 <em>*</em></span>
+                  <input type="text" name="q_name" id="qName" autocomplete="name" placeholder="성함" required aria-describedby="qNameErr">
+                  <span class="field-err" id="qNameErr" hidden>성함을 입력해 주세요.</span>
+                </label>
+                <label class="field">
+                  <span>연락처 <em>*</em></span>
+                  <input type="text" name="q_contact" id="qContact" placeholder="전화번호 또는 이메일" autocomplete="tel" required aria-describedby="qContactErr">
+                  <span class="field-err" id="qContactErr" hidden>연락처를 입력해 주세요.</span>
+                </label>
+              </div>
+
+              <label class="field">
+                <span>요청사항 / 참고 링크</span>
+                <textarea name="q_message" rows="4" placeholder="원하는 분위기, 공사 범위, 참고 링크를 적어주세요."></textarea>
+              </label>
+
+              <div class="qnav">
+                <button class="btn btn-link" type="button" data-prev="2">이전</button>
+                <button class="btn btn-dark" type="submit" id="quoteSubmit">견적 신청 접수하기</button>
+              </div>
+
+              <p class="quote-status" id="quoteStatus" role="status" aria-live="polite"></p>
+
+              <div class="quote-fallback" id="quoteFallback" hidden role="alert">
+                <p id="quoteFallbackMsg">자동 접수가 지연되고 있습니다. 메일 앱으로 바로 보내주세요.</p>
+                <div class="quote-fallback-actions">
+                  <a class="btn btn-ghost" id="quoteMailto" href="mailto:obj8068@gmail.com">메일 앱으로 보내기</a>
+                  <button class="btn btn-link" type="button" id="quoteCopyBody">내용 복사</button>
+                </div>
+              </div>
+
+              <p class="form-note">접수 내용은 obj8068@gmail.com 으로 전달됩니다.<br>자동 접수가 어려우면 <button type="button" class="quote-inline-btn" id="quoteMailtoAlways">메일 앱에서 직접 보내기</button>로 보내주세요.</p>
+            </div>
+          </form>
+
+          <div class="quote-done" id="quoteDone" hidden role="status">
+            <p class="quote-done-kicker">Received</p>
+            <h3>견적 신청이 접수되었습니다.</h3>
+            <p>남겨주신 연락처로 영업일 기준 1~2일 이내에 연락드립니다.<br>감사합니다.</p>
+            <button class="btn btn-link" type="button" id="quoteReset">새로 작성하기</button>
           </div>
-          <label class="field">
-            <span>공간 정보</span>
-            <input type="text" name="space" placeholder="예: 마포구 아파트 24평">
-          </label>
-          <label class="field">
-            <span>문의 내용</span>
-            <textarea name="message" rows="4" placeholder="원하는 분위기나 공사 범위를 적어주세요." required></textarea>
-          </label>
-          <div class="form-actions">
-            <button class="btn btn-dark" type="submit">이메일로 문의 보내기</button>
-            <button class="btn btn-link" type="button" id="copyEmail" data-email="obj8068@gmail.com">주소 복사</button>
-          </div>
-          <p class="form-note" id="formNote">버튼을 누르면 메일 앱이 열립니다. 열리지 않으면 위 주소로 보내주세요.</p>
-        </form>
+        </div>
       </div>
 
       <div class="qna" id="qna">
-        <p class="eyebrow reveal"><span>06</span>Q&amp;A</p>
-        <h2 class="h2 reveal">Q&amp;A</h2>
+        <div class="qna-head">
+          <p class="eyebrow reveal"><span>07</span>Q&amp;A</p>
+          <h2 class="h2 reveal">Q&amp;A</h2>
+        </div>
         <div class="qna-list reveal">
           <details open>
             <summary>상담은 어떻게 시작하나요?</summary>
-            <div class="qna-a">이메일이나 인스타그램 DM으로 공간의 위치, 평형, 원하는 분위기를 알려주세요. 확인 후 가능한 일정과 다음 단계를 안내드립니다.</div>
+            <div class="qna-a">이메일이나 인스타그램 DM, 또는 위 견적 신청 폼으로 공간의 위치, 평형, 원하는 분위기를 알려주세요. 확인 후 가능한 일정과 다음 단계를 안내드립니다.</div>
           </details>
           <details>
             <summary>어떤 공간까지 작업하나요?</summary>
@@ -512,7 +816,7 @@
           </details>
           <details>
             <summary>예산은 어떻게 잡아야 하나요?</summary>
-            <div class="qna-a">공정 범위와 자재에 따라 달라집니다. 원하는 방향을 듣고 범위를 정리한 뒤 견적을 안내드립니다.</div>
+            <div class="qna-a">공정 범위와 자재에 따라 달라집니다. 위 공사비 계산기로 대략의 범위를 먼저 가늠해 보시고, 원하는 방향을 듣고 범위를 정리한 뒤 견적을 안내드립니다.</div>
           </details>
           <details>
             <summary>부분 시공도 가능한가요?</summary>
@@ -536,6 +840,7 @@
       <a href="#about">About us</a>
       <a href="#project">Project</a>
       <a href="#process">Process</a>
+      <a href="#calculator">Estimate</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="footer-contact">
@@ -567,7 +872,8 @@
   <p class="lb-count" id="lbCount"></p>
 </div>
 
-<script src="assets/js/main.js?v=20261217b" defer></script>
+<script src="assets/js/main.js?v=20261220a" defer></script>
+<script src="assets/js/estimate.js?v=20261220a" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

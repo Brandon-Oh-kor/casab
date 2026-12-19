@@ -238,73 +238,7 @@
     });
   }
 
-  /* ── contact form → mailto ────────────────────────────────────────────── */
-  var form = document.getElementById('contactForm');
-  var note = document.getElementById('formNote');
-  if (form) {
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      var data = new FormData(form);
-      var name = String(data.get('name') || '').trim();
-      var contact = String(data.get('contact') || '').trim();
-      var space = String(data.get('space') || '').trim();
-      var message = String(data.get('message') || '').trim();
-
-      if (!name || !contact || !message) {
-        if (note) {
-          note.textContent = '이름, 연락처, 문의 내용을 입력해 주세요.';
-          note.style.color = '#e6b3a3';
-        }
-        var firstEmpty = !name ? 'name' : (!contact ? 'contact' : 'message');
-        var el = form.querySelector('[name="' + firstEmpty + '"]');
-        if (el) el.focus();
-        return;
-      }
-
-      var subject = '[까사비 상담] ' + name + (space ? ' · ' + space : '');
-      var body = [
-        '이름: ' + name,
-        '연락처: ' + contact,
-        '공간 정보: ' + (space || '-'),
-        '',
-        '문의 내용:',
-        message,
-        '',
-        '— 까사비(CASA B) 웹사이트에서 보냄'
-      ].join('\n');
-
-      if (note) {
-        note.textContent = '메일 앱을 여는 중입니다. 열리지 않으면 obj8068@gmail.com 으로 보내주세요.';
-        note.style.color = '';
-      }
-      window.location.href = 'mailto:obj8068@gmail.com'
-        + '?subject=' + encodeURIComponent(subject)
-        + '&body=' + encodeURIComponent(body);
-    });
-  }
-
-  /* ── copy email ───────────────────────────────────────────────────────── */
-  var copyBtn = document.getElementById('copyEmail');
-  if (copyBtn) {
-    copyBtn.addEventListener('click', function () {
-      var email = copyBtn.getAttribute('data-email') || '';
-      var done = function () {
-        var original = copyBtn.textContent;
-        copyBtn.textContent = '복사됨';
-        window.setTimeout(function () { copyBtn.textContent = original; }, 1800);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(email).then(done, function () {});
-      } else {
-        var tmp = document.createElement('textarea');
-        tmp.value = email;
-        document.body.appendChild(tmp);
-        tmp.select();
-        try { document.execCommand('copy'); done(); } catch (err) {}
-        document.body.removeChild(tmp);
-      }
-    });
-  }
+  /* contact form (3-step quote) lives in estimate.js */
 
   /* ── year ─────────────────────────────────────────────────────────────── */
   var yearEl = document.getElementById('year');

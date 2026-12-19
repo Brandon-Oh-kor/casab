@@ -9,11 +9,12 @@ Studio. 까사비(CASA B)의 공식 사이트입니다. 주거 인테리어 스�
 
 ```
 casab-site/
-├── index.html              # 전체 페이지 (히어로 · Studio · About us · Project · Process · Contact · Q&A)
+├── index.html              # 전체 페이지 (히어로 · Studio · About us · Project · Process · 공사비 계산기 · 견적 신청 · Q&A)
 ├── favicon.ico
 ├── assets/
 │   ├── css/style.css
-│   ├── js/main.js          # 히어로 슬라이드, 스크롤 리빌, 라이트박스, 문의 메일 링크
+│   ├── js/main.js          # 히어로 슬라이드, 스크롤 리빌, 라이트박스
+│   ├── js/estimate.js      # 예상 공사비 계산기(#calculator), 3단계 견적 신청 폼(#contact)
 │   ├── img/                # 프로젝트 사진 (WebP + JPEG, 640·800·1280·1600·1920·2560px)
 │   └── logo/               # CASA B 로고·심볼·파비콘
 └── README.md
@@ -22,9 +23,11 @@ casab-site/
 - 외부 의존성은 Google Fonts(Cormorant Garamond · Noto Sans KR) 하나뿐이며, 로드되지 않아도 시스템 폰트로 표시됩니다.
 - 모든 경로가 상대 경로라 `/casab/` 하위 경로와 `casab.kr` 루트 도메인 양쪽에서 동일하게 동작합니다.
 
-## 문의 폼
+## 예상 공사비 계산기 · 견적 신청 폼
 
-서버가 없는 정적 사이트이므로, 폼을 제출하면 방문자의 메일 앱에 `obj8068@gmail.com` 앞으로 정리된 메일이 열립니다. 별도 백엔드가 필요해지면 Formspree·Google Forms 등으로 교체할 수 있습니다.
+- `#calculator`는 주거 형태·분양평수(15~70평)·마감 등급(베이직 140 / 스탠다드 185 / 프리미엄 240만 원/평 선)과 공정별 선택(철거·목공·전기·바닥·주방·욕실·추가 옵션)을 반영해 예상 공사비 범위(±10%, VAT 별도)와 공정별 내역을 보여줍니다. 실제 시공 예시 프리셋 3개(이촌 25평 · 잠실 32평 · 본동 42평)가 있습니다. 실측 전 가견적입니다.
+- `[내역 복사]`는 계산 요약을 클립보드로 복사하고, `[이 내역으로 견적 신청]`은 요약을 `#contact`의 3단계 견적 신청 폼(01 공간 정보 → 02 일정 및 현장 → 03 연락처 · 접수)에 첨부합니다.
+- 폼 제출은 FormSubmit AJAX(`https://formsubmit.co/ajax/obj8068@gmail.com`)로 전송되며, 네트워크 오류나 FormSubmit 미활성화 시 `mailto:obj8068@gmail.com` 버튼으로 같은 내용을 메일 앱에서 보낼 수 있습니다. (FormSubmit은 첫 제출 때 수신 메일함에서 활성화 확인이 필요합니다.)
 
 ## 사진
 
