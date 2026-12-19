@@ -681,6 +681,7 @@ section{position:relative}
 }
 .calc-opt:last-child{border-bottom:0;padding-bottom:0}
 .opt-name{flex:1 1 130px;min-width:0;font-size:13px;line-height:1.5}
+.opt-name small{display:block;margin-top:1px;font-size:10.5px;font-weight:300;line-height:1.5;color:var(--muted);letter-spacing:.01em}
 .opt-price{font-size:11px;font-weight:300;color:var(--muted);white-space:nowrap;letter-spacing:.02em;margin-left:auto}
 
 .switch{position:relative;width:42px;height:24px;flex:none;display:inline-flex;align-items:center}

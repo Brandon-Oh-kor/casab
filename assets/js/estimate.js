@@ -21,7 +21,7 @@
   var FINISH = 24;      /* 만 원 / 평 */
   var WINDOW = 45;      /* 만 원 / 평 */
   var BALCONY = 600;    /* 만 원 / 개소 */
-  var AC = 280;         /* 만 원 / 대 */
+  var AC_UNITS = [0, 270, 389, 505, 650, 770, 910]; /* 만 원 / 대수별 누적 (프리미엄 실외기·배관 상한 기준) */
   var MIDDOOR = 240;    /* 만 원 */
   var VILLA_RATE = 0.08;
 
@@ -100,8 +100,9 @@
       lines.push({ name: '발코니 확장', detail: s.balcony + '개소', amount: extras.balcony });
     }
     if (s.ac > 0) {
-      extras.ac = AC * s.ac;
-      lines.push({ name: '시스템 에어컨', detail: s.ac + '대', amount: extras.ac });
+      var acIdx = Math.max(0, Math.min(AC_UNITS.length - 1, s.ac));
+      extras.ac = AC_UNITS[acIdx];
+      lines.push({ name: '시스템 에어컨', detail: s.ac + '대 · 프리미엄 실외기·배관 기준', amount: extras.ac });
     }
     if (s.middleDoor) {
       extras.middleDoor = MIDDOOR;
@@ -225,10 +226,12 @@
         if (q.surcharge > 0) listEl.appendChild(makeBreakdownRow('빌라 · 단독 가산', '8%', q.surcharge));
       }
 
+      var acIdxNow = Math.max(0, Math.min(AC_UNITS.length - 1, calcState.ac));
+      var acTotalNow = AC_UNITS[acIdxNow];
       var optPrices = {
         window: q.extras.window ? '+' + formatShort(q.extras.window) : '평당 ' + formatShort(Math.round(WINDOW * g.m)) + ' 원',
         balcony: q.extras.balcony ? '+' + formatShort(q.extras.balcony) : '개소당 ' + formatShort(BALCONY) + ' 원',
-        ac: q.extras.ac ? '+' + formatShort(q.extras.ac) : '대당 ' + formatShort(AC) + ' 원',
+        ac: acIdxNow + '대 ' + (acTotalNow ? formatShort(acTotalNow) + ' 원' : '0원'),
         middleDoor: q.extras.middleDoor ? '+' + formatShort(q.extras.middleDoor) : formatShort(MIDDOOR) + ' 원'
       };
       calcEl.querySelectorAll('[data-opt]').forEach(function (el) {
