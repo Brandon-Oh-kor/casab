@@ -350,6 +350,13 @@
             house: calcState.house,
             total: currentQuote.total
           });
+          if (typeof gtag === 'function') {
+            gtag('event', 'calculator_apply', {
+              area_pyeong: calcState.area,
+              building_type: calcState.house,
+              estimate_total: currentQuote.total
+            });
+          }
         }
       });
     }
@@ -610,6 +617,12 @@
       if (statusEl) statusEl.textContent = '';
       if (quoteLive) quoteLive.textContent = '견적 신청이 접수되었습니다.';
       if (doneEl) doneEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      if (typeof gtag === 'function') {
+        gtag('event', 'generate_lead', {
+          form_name: 'quote_form',
+          calculator_attached: attachedText ? 'yes' : 'no'
+        });
+      }
     }
 
     function guardReady() {
