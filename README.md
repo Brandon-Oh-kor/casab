@@ -44,7 +44,7 @@ casab-site/
 2. 가비아 DNS 관리툴에 기록을 저장했습니다.
    - `A` 레코드(`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (TTL 600)
    - `www` CNAME: `brandon-oh-kor.github.io.` (TTL 600)
-3. Pages 설정에서 **Enforce HTTPS**가 켜져 있습니다. 인증서 발급 후 `https://casab.kr`과 `https://www.casab.kr` 모두 동작하며, 모두 `https://casab.kr/`로 정규화됩니다.
+3. 인증서 발급 후 `https://casab.kr`과 `https://www.casab.kr` 모두 동작합니다(`https://www.casab.kr` → `https://casab.kr/` 리디렉트). 도메인을 바꾸면 GitHub이 **Enforce HTTPS**를 자동으로 풀기 때문에 Settings → Pages에서 다시 체크해야 하며, 그 전까지는 `http://casab.kr/`이 http로 열립니다.
 4. 문의 이메일은 아직 `obj8068@gmail.com`입니다. `casab.kr` 메일 수신 서버를 연결하기 전에는 `contact@casab.kr` 같은 도메인 주소를 쓰지 않습니다.
 
 ## 수정하기
