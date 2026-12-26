@@ -2,7 +2,7 @@
 
 Studio. 까사비(CASA B)의 공식 사이트입니다. 주거 인테리어 스튜디오의 소개, 완공 프로젝트, 상담 문의를 담은 **단일 페이지 정적 사이트**로, GitHub Pages에서 바로 호스팅됩니다.
 
-- 라이브(배포 후): https://brandon-oh-kor.github.io/casab/ — 저장소 생성 후 첫 push와 함께 공개됩니다.
+- 라이브: https://casab.kr/ (2026-12-27 `casab.kr` 연결. 이전 주소 https://brandon-oh-kor.github.io/casab/ 는 새 주소로 리디렉션됩니다.)
 - 저장소: https://github.com/Brandon-Oh-kor/casab
 
 ## 구성
@@ -38,13 +38,14 @@ casab-site/
 - 고객 실명·동호수·정확한 주소는 사이트에 넣지 않았고, 단지명과 지역·평형 수준으로만 표기했습니다. 사진 파일의 EXIF(촬영 위치 등)도 모두 제거했습니다.
 - 사진은 WebP(800px 카드용, 1600px 라이트박스용)로 최적화되어 있어 전체 용량이 작습니다.
 
-## 나중에 `casab.kr` 연결하기
+## `casab.kr` 도메인 연결 (2026-12-27 완료)
 
-1. GitHub 저장소 → Settings → Pages → Custom domain에 `casab.kr` 입력 후 Save (루트에 `CNAME` 파일이 자동 생성됩니다).
-2. 도메인 등록업체 DNS에서
-   - `A` 레코드: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
-   - `www` CNAME: `brandon-oh-kor.github.io`
-3. DNS 전파 후 Pages 설정에서 **Enforce HTTPS**를 켭니다.
+1. 루트 `CNAME` 파일에 `casab.kr`을 두어 GitHub Pages Custom domain에 연결했습니다.
+2. 가비아 DNS 관리툴에 기록을 저장했습니다.
+   - `A` 레코드(`@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` (TTL 600)
+   - `www` CNAME: `brandon-oh-kor.github.io.` (TTL 600)
+3. Pages 설정에서 **Enforce HTTPS**가 켜져 있습니다. 인증서 발급 후 `https://casab.kr`과 `https://www.casab.kr` 모두 동작하며, 모두 `https://casab.kr/`로 정규화됩니다.
+4. 문의 이메일은 아직 `obj8068@gmail.com`입니다. `casab.kr` 메일 수신 서버를 연결하기 전에는 `contact@casab.kr` 같은 도메인 주소를 쓰지 않습니다.
 
 ## 수정하기
 
