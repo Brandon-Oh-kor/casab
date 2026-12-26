@@ -132,6 +132,7 @@ body.menu-open .brand-symbol.is-dark{display:none}
   background:var(--ink);color:var(--paper);
   padding:calc(var(--header-h) + 40px) clamp(24px,7vw,56px) 40px;
   display:flex;flex-direction:column;justify-content:space-between;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
   opacity:0;transition:opacity .4s var(--ease);
 }
 .mobile-menu[hidden]{display:none}
