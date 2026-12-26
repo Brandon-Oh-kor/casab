@@ -120,7 +120,7 @@ em{font-style:italic}
 
 /* keep the header light-on-dark while the mobile menu is open */
 body.menu-open .site-header{
-  background:transparent;box-shadow:none;--fg:#fff;
+  background:var(--ink);box-shadow:none;--fg:#fff;
   -webkit-backdrop-filter:none;backdrop-filter:none;
 }
 body.menu-open .brand-symbol.is-white{display:block}
